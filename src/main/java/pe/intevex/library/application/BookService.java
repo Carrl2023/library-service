@@ -1,12 +1,13 @@
 package pe.intevex.library.application;
 
+import org.springframework.stereotype.Service;
 import pe.intevex.library.application.port.BookRepository;
 import pe.intevex.library.domain.Book;
 import pe.intevex.library.domain.exception.BookNotFoundException;
 import pe.intevex.library.domain.exception.DuplicateIsbnException;
 
 import java.util.List;
-
+@Service
 public class BookService {
     private final BookRepository bookRepository;
     public BookService(BookRepository bookRepository) {

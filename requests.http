@@ -3,3 +3,14 @@
 ###### Verificar estado del servicio
 GET http://localhost:8090/actuator/health
 
+### 1. Obtener todos los libros (Esperado: 200 OK · 4 libros ordenados por título)
+GET http://localhost:8090/books
+Accept: application/json
+
+### 2. Obtener el miembro M-2 (Esperado: 200 OK · Carlos Ruiz, TEACHER, maxLoans: 5, loanDays: 30)
+GET http://localhost:8090/members/M-2
+Accept: application/json
+
+### 3. Buscar un libro inexistente (Esperado: 500 Internal Server Error por BookNotFoundException sin manejar)
+GET http://localhost:8090/books/000
+Accept: application/json
